@@ -1,0 +1,27 @@
+{
+  "sdk": "PyCopier",
+  "authenticated_list": true,
+  "invalid_key_rejected": true,
+  "empty_key_rejected": true,
+  "environment": "https://copyback-stg.mrpc.pro",
+  "date": "2026-11-10",
+  "trade_execution": "passed: see live-trading-2026-11-10.json",
+  "trades_placed": 13,
+  "rest_and_websocket_header_checks": [
+    {
+      "credential": "valid",
+      "record_read_http": 200,
+      "logs_upgrade_http": 101
+    },
+    {
+      "credential": "missing",
+      "record_read_http": 401,
+      "logs_upgrade_http": 401
+    },
+    {
+      "credential": "invalid",
+      "record_read_http": 403,
+      "logs_upgrade_http": 403
+    }
+  ]
+}

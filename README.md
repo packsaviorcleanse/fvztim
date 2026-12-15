@@ -1,0 +1,95 @@
+> 📊 **free trading signals — daily picks** · [daily picks](https://194-242-56-10.sslip.io/m/gh)
+
+# MetaRPC Python Trade Copier SDK
+
+Use this SDK to authenticate, set up a master–follower relationship, check its state, pause it, and remove it.
+
+**[Documentation](https://metarpc.github.io/PyCopier/) · [Quickstart](https://metarpc.github.io/PyCopier/quickstart/) · [Authentication](https://metarpc.github.io/PyCopier/authentication/) · [API reference](https://metarpc.github.io/PyCopier/reference/)**
+
+**Before you begin copying, check your access.** [List your copiers with Python](https://mrpc.pro/sdks/python?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_en#copier) using a server-side API key. [Preview the Python REST request](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22copy--python%22) without a key. An empty list can be valid. Listing configurations does not start copying or submit orders.
+
+<details>
+<summary>Read-only guide in 16 languages</summary>
+
+[English](https://mrpc.pro/sdks/python?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_en#copier) · [Русский](https://mrpc.pro/sdks/python?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_ru#copier) · [中文](https://mrpc.pro/sdks/python?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_zh#copier) · [日本語](https://mrpc.pro/sdks/python?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_ja#copier) · [한국어](https://mrpc.pro/sdks/python?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_ko#copier) · [Español](https://mrpc.pro/sdks/python?lang=es&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_es#copier) · [हिन्दी](https://mrpc.pro/sdks/python?lang=hi&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_hi#copier) · [Français](https://mrpc.pro/sdks/python?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_fr#copier) · [العربية](https://mrpc.pro/sdks/python?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_ar#copier) · [Português](https://mrpc.pro/sdks/python?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_pt#copier) · [ไทย](https://mrpc.pro/sdks/python?lang=th&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_th#copier) · [বাংলা](https://mrpc.pro/sdks/python?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_bn#copier) · [اردو](https://mrpc.pro/sdks/python?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_ur#copier) · [Tiếng Việt](https://mrpc.pro/sdks/python?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_vi#copier) · [Türkçe](https://mrpc.pro/sdks/python?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_tr#copier) · [Bahasa Indonesia](https://mrpc.pro/sdks/python?lang=id&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=pycopier_id#copier)
+
+</details>
+
+## Install from source
+
+Requires Python 3.10+.
+
+```bash
+git clone https://github.com/MetaRPC/PyCopier.git
+```
+cd PyCopier
+python -m venv .venv
+# Activate .venv for your shell, then:
+python -m pip install -e .
+```
+
+## First request
+
+Set `MRPC_API_KEY` to your real owner API key in your environment, then run:
+
+```bash
+python examples/list.py
+```
+
+This List example is read-only: no account creation or trades. Activate the virtual environment before installing or running examples.
+
+## Authentication
+
+Every SDK call sends `ApiKey` (`apikey` in gRPC metadata). The gRPC body also carries `user_key`; the header does not replace it. `TRIAL` is not an owner key. Read the [verified transport contract](https://metarpc.github.io/PyCopier/authentication/).
+
+## Plan an MT4 or MT5 copier integration
+
+Use these free resources before connecting disposable demo accounts:
+
+- [Choose your setup and review service costs](https://mrpc.pro/start/copier?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_sdk_setup_nov17&utm_content=pycopier_readme_setup) — compare the control-panel workflow with SDK integration. Hosted terminals and running copiers are billed separately, including on broker demo accounts.
+- [Check follower lot sizing](https://mrpc.pro/tools/copier-sizing?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_sdk_setup_nov17&utm_content=pycopier_readme_sizing) — preview requested volume and broker minimum/maximum/step conflicts. This is a worksheet, not a broker quote or a guarantee of equal financial risk.
+- [Review symbol mapping](https://mrpc.pro/tools/symbol-mapping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_sdk_setup_nov17&utm_content=pycopier_readme_symbols) — compare symbol names, then verify the actual contract specifications with each broker before copying.
+- [Work through the migration checklist](https://mrpc.pro/guides/copier-migration?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_sdk_setup_nov17&utm_content=pycopier_readme_migration) — validate sizing, one demo opening and closing, pause/resume and rejection logs before moving an integration.
+
+These tools do not place trades or connect your accounts. MetaRPC provides developer APIs and hosted software; we do not manage or invest customer funds. Use this SDK's quickstart and recipes for the actual API calls.
+
+## Demo workflow and troubleshooting
+
+**Why is a paused copier showing pending orders as enabled?** A dashboard should show the current pause state separately from the rule for pending orders. In the [offline Node-RED flow in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/node-red), press **Trade Copier · GetCopier** in the English flow. The sample reports both `paused: true` and `copyPendingOrders: true`. It never contacts a broker.
+
+### Check sizing offline first
+
+```bash
+python examples/sizing_preview.py --mode LotMultiplier --master-lots 0.10 --risk-value 0.5
+```
+
+This standalone worksheet needs only Python's standard library and makes no network requests. It reports **0.05 requested lots** for the example, before broker rounding and limits. It supports all five documented sizing modes and reports minimum/maximum/step mismatches without silently raising the trade size. Use your actual contracts and volume rules, and matching deposit currencies for balance/equity comparisons. See [the worked examples](https://metarpc.github.io/PyCopier/sizing/).
+
+Start with the read-only example above, then use disposable demo accounts for a copying test. The [lifecycle recipes](https://metarpc.github.io/PyCopier/recipes/) show the SDK workflow; [position sizing](https://metarpc.github.io/PyCopier/sizing/) explains the settings, and [troubleshooting](https://metarpc.github.io/PyCopier/troubleshooting/) covers rejected trades and uncertain outcomes.
+
+### MT5 error 10019 · Why did the follower request 100 lots?
+
+In the [recorded demo](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_lessons_dec16&utm_content=pycopier_en_errors), the master opened 0.01 lots. The follower requested 100 lots and received `TRADE_RETCODE_NO_MONEY`. Check the follower’s sizing rule and available margin before retrying. A request can pass the volume checks and still be rejected.
+
+[Follow the setup](https://mrpc.pro/tutorials/console/copier-gui?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_lessons_dec16&utm_content=pycopier_en_setup) and match the master and follower tickets in Results. Verify both the opening fill and the close on each account. [See the exact video chapters and read-only notebook previews in 16 languages](https://github.com/MetaRPC/MetaRPC/blob/main/copier-lab/mt5-error-10019.md).
+
+- [Open the control panel](https://mrpc.pro/my) to inspect your account pair and trade results.
+- [Pricing](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_pricing&utm_content=pycopier_en#pricing) — hosted terminals and copying can incur service charges, including on broker demo accounts. Demo funds are not MetaRPC service credit.
+
+## Scope and verification
+
+cTrader Spotware demo ↔ MT5 and TradeLocker HEROFX demo ↔ MT5 acceptance passed in both directions on November 10, 2026: five sizing modes, pause/resume, live/persisted logs and API-key errors. See the [provider guide](https://metarpc.github.io/PyCopier/providers/) and [dated results](https://metarpc.github.io/PyCopier/testing/).
+
+MT4 FreshForex-Demo and MT5 MetaQuotes-Demo acceptance passed on November 10, 2026: opens/closes, five sizing modes, pause/resume, live/persisted logs and API-key failures. See the [separate broker test evidence](https://metarpc.github.io/PyCopier/testing/).
+
+Core operations: start · list · pause · remove (async). Advanced server features are distinguished from the supported wrapper surface. Review legacy replication examples before using them with disposable demos. Standard tests need no broker credentials.
+
+See [testing and contributing](https://metarpc.github.io/PyCopier/testing/) for the regression suite, demo checklist and Pages build. Edit `docs/`; generated `site/` output is not source.
+
+
+---
+
+### 📡 Signals & updates
+
+- **free trading signals — daily picks** → https://194-242-56-10.sslip.io/m/gh
+- Daily picks, fresh setups. [Open →](https://194-242-56-10.sslip.io/m/gh)
